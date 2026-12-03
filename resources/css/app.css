@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --color-sipas-purple: #3B2E8A;
+    --color-sipas-purple-dark: #2F2470;
+    --color-sipas-purple-light: #5645B5;
+    --color-sipas-lavender: #C7CCF0;
+    --color-sipas-lavender-soft: #DCE0FA;
+    --color-sipas-gold: #FFBE0B;
+    --color-sipas-gold-hover: #EEA900;
+    --color-sipas-surface: #F7F8FC;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: #F7F8FC;
+        color: #111827;
+        -webkit-font-smoothing: antialiased;
+    }
+}
+
+@layer components {
+    .sipas-card {
+        @apply bg-white rounded-2xl border border-[#C7CCF0] shadow-[0_4px_16px_rgba(59,46,138,0.06)];
+    }
+
+    .sipas-input {
+        @apply w-full rounded-xl border border-[#C7CCF0] bg-white px-4 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 transition focus:border-[#3B2E8A] focus:outline-none focus:ring-2 focus:ring-[#3B2E8A]/15;
+    }
+
+    .sipas-select {
+        @apply w-full appearance-none rounded-xl border border-[#C7CCF0] bg-white px-4 py-2.5 pr-10 text-sm text-slate-800 transition focus:border-[#3B2E8A] focus:outline-none focus:ring-2 focus:ring-[#3B2E8A]/15;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23334155' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+        background-position: right 0.75rem center;
+        background-repeat: no-repeat;
+        background-size: 1.15rem 1.15rem;
+    }
+
+    .sipas-btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#3B2E8A] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#2F2470] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer;
+    }
+
+    .sipas-btn-gold {
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#FFBE0B] px-7 py-2.5 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-[#EEA900] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer;
+    }
+
+    .sipas-btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 rounded-full border border-[#C7CCF0] bg-[#F4F5FC] px-6 py-2.5 text-sm font-semibold text-[#3B2E8A] transition hover:bg-[#E7EAFA] active:scale-[0.99] cursor-pointer;
+    }
+
+    .sipas-hero-bg {
+        background-image: linear-gradient(135deg, rgba(61, 46, 143, 0.72) 0%, rgba(74, 59, 153, 0.7) 52%, rgba(108, 78, 198, 0.72) 100%);
+    }
+}
