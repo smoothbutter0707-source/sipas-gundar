@@ -29,11 +29,10 @@ Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
 
-    Route::get('/register', [RegisterController::class, 'choose'])->name('register');
+    Route::get('/register', [RegisterController::class, 'show'])->name('register');
     Route::get('/registrasi', [RegisterController::class, 'show'])->name('registrasi.show');
     Route::get('/register/mahasiswa', [RegisterController::class, 'show'])->name('register.mahasiswa');
     Route::post('/registrasi', [RegisterController::class, 'store'])->name('registrasi.store');
-    Route::view('/register/admin', 'auth.registrasi-admin')->name('register.admin');
 });
 
 Route::get('/register/success', [RegisterController::class, 'success'])->name('register.success');

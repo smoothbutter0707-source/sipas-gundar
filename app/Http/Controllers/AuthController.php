@@ -71,18 +71,12 @@ class AuthController extends Controller
 
     private function redirectByRole(User $user): RedirectResponse
     {
-        if ($user->isSuperAdmin()) {
-            return redirect()->intended(route('super-admin.dashboard'));
+        $routeName = $user->dashboardRouteName();
+
+        if ($user->isMahasiswa() && $user->sipas_user_status_verifikasi !== User::STATUS_AKTIF) {
+            return redirect()->route($routeName);
         }
 
-        if ($user->isAdmin()) {
-            return redirect()->intended(route('admin.dashboard'));
-        }
-
-        if ($user->sipas_user_status_verifikasi !== User::STATUS_AKTIF) {
-            return redirect()->route('mahasiswa.status-verifikasi');
-        }
-
-        return redirect()->intended(route('mahasiswa.dashboard'));
+        return redirect()->intended(route($routeName));
     }
 }

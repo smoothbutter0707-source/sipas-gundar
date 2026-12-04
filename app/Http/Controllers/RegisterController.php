@@ -13,11 +13,6 @@ use Illuminate\View\View;
 
 class RegisterController extends Controller
 {
-    public function choose(): View
-    {
-        return view('auth.pilih-registrasi');
-    }
-
     public function show(): View
     {
         return view('auth.registrasi-mahasiswa');

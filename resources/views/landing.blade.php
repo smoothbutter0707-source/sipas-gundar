@@ -24,6 +24,21 @@
         {{-- Full-width Top Header --}}
         <header class="relative z-20 w-full px-6 py-5 sm:px-8 sm:py-6 flex items-center justify-between">
             <x-brand-logo />
+            @auth
+                <div class="flex items-center gap-2.5 text-xs font-semibold">
+                    <a href="{{ route(auth()->user()->dashboardRouteName()) }}"
+                       class="rounded-full bg-white/15 px-4 py-2 text-white backdrop-blur-xs transition hover:bg-white/25">
+                        Dashboard
+                    </a>
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit"
+                                class="rounded-full bg-white/15 px-4 py-2 text-white backdrop-blur-xs transition hover:bg-white/25 cursor-pointer">
+                            Logout
+                        </button>
+                    </form>
+                </div>
+            @endauth
         </header>
 
         <div class="relative z-20 mx-auto max-w-6xl px-5 pt-4 pb-16 sm:px-8 sm:pt-8 sm:pb-24">
@@ -96,18 +111,24 @@
 
                 {{-- Primary CTA --}}
                 <div class="mt-8">
-                    @if ($isPeriodeDitutup)
-                        <span class="sipas-btn-gold rounded-full px-8 py-3 text-sm font-bold text-indigo-950 opacity-60 cursor-not-allowed" aria-disabled="true">
-                            {{ $getContent('hero_cta', 'Login untuk mendaftar') }}
-                        </span>
-                        <p class="mt-3 mx-auto max-w-md rounded-xl bg-white/15 px-4 py-2 text-xs text-white/95 backdrop-blur-xs">
-                            {{ $getContent('pesan_periode_ditutup', 'Pendaftaran sidang periode ini telah ditutup. Silakan hubungi admin prodi untuk informasi lebih lanjut.') }}
-                        </p>
-                    @else
-                        <a href="{{ route('login') }}" class="sipas-btn-gold rounded-full px-8 py-3 text-sm font-bold text-indigo-950">
-                            {{ $getContent('hero_cta', 'Login untuk mendaftar') }}
+                    @auth
+                        <a href="{{ route(auth()->user()->dashboardRouteName()) }}" class="sipas-btn-gold rounded-full px-8 py-3 text-sm font-bold text-indigo-950">
+                            Buka Dashboard
                         </a>
-                    @endif
+                    @else
+                        @if ($isPeriodeDitutup)
+                            <span class="sipas-btn-gold rounded-full px-8 py-3 text-sm font-bold text-indigo-950 opacity-60 cursor-not-allowed" aria-disabled="true">
+                                {{ $getContent('hero_cta', 'Login untuk mendaftar') }}
+                            </span>
+                            <p class="mt-3 mx-auto max-w-md rounded-xl bg-white/15 px-4 py-2 text-xs text-white/95 backdrop-blur-xs">
+                                {{ $getContent('pesan_periode_ditutup', 'Pendaftaran sidang periode ini telah ditutup. Silakan hubungi admin prodi untuk informasi lebih lanjut.') }}
+                            </p>
+                        @else
+                            <a href="{{ route('login') }}" class="sipas-btn-gold rounded-full px-8 py-3 text-sm font-bold text-indigo-950">
+                                {{ $getContent('hero_cta', 'Login untuk mendaftar') }}
+                            </a>
+                        @endif
+                    @endauth
                 </div>
             </div>
         </div>
@@ -146,9 +167,15 @@
             </div>
 
             <div class="mt-10">
-                <a href="{{ route('login') }}" class="sipas-btn-primary px-8 py-3 text-sm">
-                    {{ $getContent('hero_cta', 'Login untuk mendaftar') }}
-                </a>
+                @auth
+                    <a href="{{ route(auth()->user()->dashboardRouteName()) }}" class="sipas-btn-primary px-8 py-3 text-sm">
+                        Buka Dashboard
+                    </a>
+                @else
+                    <a href="{{ route('login') }}" class="sipas-btn-primary px-8 py-3 text-sm">
+                        {{ $getContent('hero_cta', 'Login untuk mendaftar') }}
+                    </a>
+                @endauth
             </div>
         </div>
     </section>

@@ -143,4 +143,24 @@ class User extends Authenticatable
     {
         return in_array($this->sipas_user_role, [self::ROLE_ADMIN, self::ROLE_SUPER_ADMIN], true);
     }
+
+    /**
+     * Resolve the default dashboard route name based on user role and verification status.
+     */
+    public function dashboardRouteName(): string
+    {
+        if ($this->isSuperAdmin()) {
+            return 'super-admin.dashboard';
+        }
+
+        if ($this->isAdmin()) {
+            return 'admin.dashboard';
+        }
+
+        if ($this->sipas_user_status_verifikasi !== self::STATUS_AKTIF) {
+            return 'mahasiswa.status-verifikasi';
+        }
+
+        return 'mahasiswa.dashboard';
+    }
 }

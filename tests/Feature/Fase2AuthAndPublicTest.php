@@ -85,12 +85,23 @@ class Fase2AuthAndPublicTest extends TestCase
 
     public function test_mahasiswa_can_self_register_with_pending_status(): void
     {
+        $this->get(route('register'))
+            ->assertOk()
+            ->assertSee('Registrasi Mahasiswa')
+            ->assertDontSee('Daftar Sebagai Admin')
+            ->assertDontSee('Registrasi Admin');
+
+        $this->get('/register/admin')->assertNotFound();
+
         $response = $this->post(route('registrasi.store'), [
             'nama' => 'Budi Santoso',
             'npm' => '10123999',
             'angkatan' => '2023',
             'email' => 'budi.santoso@gmail.com',
             'password' => 'rahasia123',
+            'role' => 'Admin',
+            'sipas_user_role' => 'Super Admin',
+            'sipas_user_status_verifikasi' => User::STATUS_AKTIF,
         ]);
 
         $response->assertRedirect(route('register.success'));
@@ -254,5 +265,36 @@ class Fase2AuthAndPublicTest extends TestCase
             ->assertOk()
             ->assertSee($superAdmin->sipas_user_nama)
             ->assertSee($superAdmin->sipas_user_email);
+    }
+
+    public function test_authenticated_users_visiting_guest_routes_are_redirected_by_role_and_status(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $superAdmin = User::where('sipas_user_role', User::ROLE_SUPER_ADMIN)->firstOrFail();
+        $aktifMhs = User::factory()->create(['sipas_user_status_verifikasi' => User::STATUS_AKTIF]);
+        $pendingMhs = User::factory()->pending()->create();
+
+        $this->actingAs($admin)->get(route('login'))->assertRedirect(route('admin.dashboard'));
+        $this->actingAs($superAdmin)->get(route('login'))->assertRedirect(route('super-admin.dashboard'));
+        $this->actingAs($aktifMhs)->get(route('registrasi.show'))->assertRedirect(route('mahasiswa.dashboard'));
+        $this->actingAs($pendingMhs)->get(route('login'))->assertRedirect(route('mahasiswa.status-verifikasi'));
+    }
+
+    public function test_landing_page_shows_dashboard_and_logout_for_authenticated_users(): void
+    {
+        $this->get(route('landing'))
+            ->assertOk()
+            ->assertSee('Login untuk mendaftar')
+            ->assertDontSee('Buka Dashboard');
+
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)
+            ->get(route('landing'))
+            ->assertOk()
+            ->assertSee('Buka Dashboard')
+            ->assertSee('Dashboard')
+            ->assertSee('Logout')
+            ->assertSee(route('admin.dashboard'));
     }
 }
